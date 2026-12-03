@@ -29,8 +29,8 @@ export async function onRequestPost({request,env,params}){
 
    if(type.includes("text/html")){
     const html=(await r.text()).slice(0,500000);
-    title=(html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]||"")
-     .replace(/<[^>]+>/g," ").replace(/\\s+/g," ").trim().slice(0,300);
+    title=(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"")
+     .replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,300);
     metaRobots=(html.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']*)/i)?.[1]||"").toLowerCase();
     canonical=html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)/i)?.[1]||"";
    }
